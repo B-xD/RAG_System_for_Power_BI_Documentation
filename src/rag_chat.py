@@ -2,9 +2,9 @@
 
 from langchain_openai import ChatOpenAI
 from langchain_core.messages import HumanMessage, SystemMessage
-from retriever import get_retriever
-from prompts import SYSTEM_PROMPT, USER_PROMPT_TEMPLATE
-from config import CHAT_MODEL, OPENAI_API_KEY, BASE_URL
+from .retriever import get_retriever
+from .prompts import SYSTEM_PROMPT, USER_PROMPT_TEMPLATE
+from .config import settings
 from openai import OpenAI
 
 
@@ -30,8 +30,8 @@ def main():
 def chat_bot(question):
 
     client = OpenAI(
-        api_key = OPENAI_API_KEY,
-        base_url = BASE_URL
+        api_key = settings.OPENAI_API_KEY,
+        base_url = settings.BASE_URL
     )
 
     relevant_chunks = retriever.invoke(question)
@@ -49,7 +49,7 @@ def chat_bot(question):
     ]
     try:
         response = client.chat.completions.create(
-            model = CHAT_MODEL,
+            model = settings.CHAT_MODEL,
             messages = prompt,
             temperature = 0
         )

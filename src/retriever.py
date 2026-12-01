@@ -1,20 +1,18 @@
-# retriever.py
-
-
+# src/retriever.py
 from langchain_chroma import Chroma
 from langchain_openai import OpenAIEmbeddings
-from config import VECTOR_DB_DIR, EMBEDDING_MODEL, TOP_K, OPENAI_API_KEY, BASE_URL
+from .config import settings
 
 
 def get_retriever():
     embeddings = OpenAIEmbeddings(
-        api_key = OPENAI_API_KEY,
-        base_url = BASE_URL,
-        model=EMBEDDING_MODEL)
+        api_key = settings.OPENAI_API_KEY,
+        base_url = settings.BASE_URL,
+        model=settings.EMBEDDING_MODEL)
 
     vectordb = Chroma(
         embedding_function=embeddings,
-        persist_directory=VECTOR_DB_DIR,
+        persist_directory=settings.VECTOR_DB_DIR,
         collection_metadata = {'hnsw:space': 'cosine'},
         collection_name = 'powerBI_collection',
        
@@ -22,7 +20,7 @@ def get_retriever():
 
     retriever = vectordb.as_retriever(
         search_type="similarity",
-        search_kwargs={"k": TOP_K}
+        search_kwargs={"k": settings.TOP_K}
     )
 
     return retriever

@@ -1,27 +1,34 @@
 # config.py
-
 import os
 from pathlib import Path
 from dotenv import load_dotenv
+from pydantic_settings import BaseSettings
 
-# Load environment variables from .env
-load_dotenv()
 
+class Settings(BaseSettings):
 # ========= OpenAI =========
-OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
-BASE_URL = os.getenv("base_url")
+    OPENAI_API_KEY: str 
+    BASE_URL: str
 
-EMBEDDING_MODEL = "text-embedding-3-small"
-CHAT_MODEL = "gpt-4o-mini"
+    EMBEDDING_MODEL: str
+    CHAT_MODEL: str 
 
-ENCODING_NAME = "cl100k_base"
-# ========= Paths =========
-PDF_PATH = "data/"
-VECTOR_DB_DIR = "vector_db/powerBI_db"
+    ENCODING_NAME: str
 
-# ========= Chunking =========
-CHUNK_SIZE = 512 
-CHUNK_OVERLAP = 16
+    # ========= Paths =========
+    PDF_PATH: str = "data/"
+    VECTOR_DB_DIR: str = "vector_db/powerBI_db"
 
-# ========= Retrieval =========
-TOP_K = 5
+    # ========= Chunking =========
+    CHUNK_SIZE: int = 512 
+    CHUNK_OVERLAP: int = 16
+
+    # ========= Retrieval =========
+    TOP_K: int = 5
+
+    class Config: 
+        env_file = ".env" 
+
+
+settings = Settings()
+

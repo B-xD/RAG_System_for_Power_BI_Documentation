@@ -4,20 +4,19 @@ from langchain_community.document_loaders import PyPDFLoader
 from langchain_community.document_loaders import PyPDFDirectoryLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_core.documents import Document
-from config import PDF_PATH, CHUNK_SIZE, CHUNK_OVERLAP, ENCODING_NAME
+from .config import settings
 
 #Load our pdf file from the data directory 
 
-def doc_splitter(pdf_path = PDF_PATH, chunk_size = CHUNK_SIZE , chunk_overlap = CHUNK_OVERLAP):
+def doc_splitter(pdf_path = settings.PDF_PATH, chunk_size = settings.CHUNK_SIZE , chunk_overlap = settings.CHUNK_OVERLAP):
     """ Load and split the document into chunks   """
 
     documents = PyPDFDirectoryLoader(pdf_path)
-    #documents = loader.load()
     
     splitter = RecursiveCharacterTextSplitter.from_tiktoken_encoder(
-        encoding_name = ENCODING_NAME,
-        chunk_size=CHUNK_SIZE,
-        chunk_overlap=CHUNK_OVERLAP
+        encoding_name = settings.ENCODING_NAME,
+        chunk_size=settings.CHUNK_SIZE,
+        chunk_overlap=settings.CHUNK_OVERLAP
     )
 
     chunks = documents.load_and_split(splitter)
