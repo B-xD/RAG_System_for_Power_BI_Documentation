@@ -21,10 +21,10 @@ class Settings(BaseSettings):
 
     # ========= Chunking =========
     CHUNK_SIZE: int = 512 
-    CHUNK_OVERLAP: int = 16
+    CHUNK_OVERLAP: int = 12
 
     # ========= Retrieval =========
-    TOP_K: int = 5
+    TOP_K: int = 10
 
     class Config: 
         env_file = ".env" 

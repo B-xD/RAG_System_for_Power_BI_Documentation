@@ -111,7 +111,7 @@ def eval(user_query: str, golden_answers: str = None):
         evaluation = evaluate(
         test_cases = [test_case],
         metrics = [faithfulness, contextual_relevancy, answer_relevancy],
-        display_config=DisplayConfig(results_folder="./src/eval/eval_logs") #save the results in a file 
+        display_config=DisplayConfig(results_folder="./outputs/evaluation_logs") #save the results in a file 
     ) 
         
     except Exception as e:
@@ -122,8 +122,15 @@ def eval(user_query: str, golden_answers: str = None):
 if __name__ == "__main__":
 
     print("\n RAG TRIAD WITHOUT GROUND ANSWERS !!! \n")
+    user_queries = ["How can I import data from an Excel file into Power BI Desktop?",
+                 "What is the difference between power BI Desktop for windows and Power BI?",
+                 'Can Power BI use AI to to analyze my data?'
+                 ]
     user_query = "How do I create relationships between tables?"
-    evaluate = eval(user_query)
+
+    for query in user_queries:
+        evaluate = eval(user_query)
+        evaluate
 
     # print("\n RAG TRIAD WITH GROUND ANSWERS !!! \n")
     # user_queries = ["How can I import data from an Excel file into Power BI Desktop?",

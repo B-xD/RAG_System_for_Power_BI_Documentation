@@ -29,5 +29,9 @@ if __name__ == "__main__":
     user_query = 'How to access the power query editor in Power BI?'
     retrieve = get_retriever()
     results = retrieve.invoke(user_query)
+    docs = []
     for i, doc in enumerate(results, 1):
         print(f'Document {i} \n{doc.page_content} \n')
+        docs.append(doc.page_content)
+    print(docs)
+    

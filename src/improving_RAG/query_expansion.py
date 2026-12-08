@@ -51,5 +51,6 @@ print(query_expantion_list)
 for expanded_query in query_expantion_list:
     evaluate = eval(expanded_query)
     evaluate 
-#python3 -m src.improving_RAG.improving_retrieval   
+#python3 -m src.improving_RAG.query_expansion   
+
 

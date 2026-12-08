@@ -5,6 +5,7 @@ from deepeval.test_case import LLMTestCase
 from deepeval.dataset import EvaluationDataset
 from deepeval.metrics import AnswerRelevancyMetric, FaithfulnessMetric, ContextualRelevancyMetric
 from deepeval.metrics import ContextualPrecisionMetric, ContextualRecallMetric
+from deepeval.evaluate import DisplayConfig
 
 from ..retriever import get_retriever
 from ..config import settings
@@ -67,7 +68,8 @@ def ragas_eval(
     try:
         evaluation = evaluate(
             test_cases = [test_case],
-            metrics = [faithfulness, answer_relevancy, contextual_precision, contextual_recall]
+            metrics = [faithfulness, answer_relevancy, contextual_precision, contextual_recall],
+            display_config=DisplayConfig(results_folder="./outputs/evaluation_logs") #save the results in a file 
         )
 
     except Exception as e:
